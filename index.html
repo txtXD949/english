@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Подготовка к КР по английскому</title>
+<style>
+.card-box {
+  border: 1px solid black;
+  padding: 20px;
+  width: 500px;
+  min-height: 80px;
+  margin: 10px 0;
+}
+.card-box.flipped {
+  border-style: dashed;
+}
+</style>
+</head>
+<body>
+<h3>Подготовка к КР по английскому</h3>
+<p><a href="#" id="linkSentences">Предложения</a> | <a href="#" id="linkWords">Слова</a> | <a href="#" id="linkCards">Карточки</a></p>
+
+<div id="sectionSentences">
+  <div id="app">Загрузка...</div>
+</div>
+
+<div id="sectionWords" hidden>
+  <div id="vocabSetup">
+    <form id="vocabStart">
+      <p>Направление:</p>
+      <p><label><input type="radio" name="dir" value="ru-en" checked> русский → английский</label></p>
+      <p><label><input type="radio" name="dir" value="en-ru"> английский → русский</label></p>
+      <p>Юнит:</p>
+      <p>
+        <label><input type="radio" name="unit" value="all" checked> все слова</label>
+        <label><input type="radio" name="unit" value="2"> Unit 2</label>
+        <label><input type="radio" name="unit" value="4"> Unit 4</label>
+      </p>
+      <p><button type="submit">Начать</button></p>
+    </form>
+  </div>
+  <div id="vocab" hidden></div>
+</div>
+
+<div id="sectionCards" hidden>
+  <div id="cardsSetup">
+    <form id="cardsStart">
+      <p>Что учить:</p>
+      <p>
+        <label><input type="radio" name="ctype" value="all" checked> слова и предложения</label>
+        <label><input type="radio" name="ctype" value="words"> только слова</label>
+        <label><input type="radio" name="ctype" value="sentences"> только предложения</label>
+      </p>
+      <p>Лицевая сторона:</p>
+      <p><label><input type="radio" name="cdir" value="ru-en" checked> русский (на обороте английский)</label></p>
+      <p><label><input type="radio" name="cdir" value="en-ru"> английский (на обороте русский)</label></p>
+      <p>Юнит (для слов):</p>
+      <p>
+        <label><input type="radio" name="cunit" value="all" checked> все слова</label>
+        <label><input type="radio" name="cunit" value="2"> Unit 2</label>
+        <label><input type="radio" name="cunit" value="4"> Unit 4</label>
+      </p>
+      <p><button type="submit">Начать</button></p>
+    </form>
+  </div>
+  <div id="cards" hidden></div>
+</div>
+
+<script>
+let source = [];
+let sentences = [];
+let idx = 0;
+let streak = 0;
+let best = 0;
+let correctCount = 0;
+let checked = false;
+let lastAnswer = "";
+let lastCorrect = false;
+
+let vocabWords = [];
+let vPool = [];
+let vDeck = [];
+let vIdx = 0;
+let vStreak = 0;
+let vBest = 0;
+let vCorrect = 0;
+let vChecked = false;
+let vOptions = [];
+let vSelected = -1;
+let vLastCorrect = false;
+let vDir = "ru-en";
+
+let cDir = "ru-en";
+let cPool = [];
+let cQueue = [];
+let cIdx = 0;
+let cFlipped = false;
+let cLearned = [];
+let cUnknown = [];
+let cRound = 1;
+
+function norm(s) {
+  return s.toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[^a-zа-я0-9]+/gi, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showView(name) {
+  document.getElementById("sectionSentences").hidden = name !== "sentences";
+  document.getElementById("sectionWords").hidden = name !== "words";
+  document.getElementById("sectionCards").hidden = name !== "cards";
+}
+
+document.getElementById("linkSentences").onclick = e => {
+  e.preventDefault();
+  showView("sentences");
+};
+document.getElementById("linkWords").onclick = e => {
+  e.preventDefault();
+  showView("words");
+};
+document.getElementById("linkCards").onclick = e => {
+  e.preventDefault();
+  showView("cards");
+};
+
+/* ---------- предложения ---------- */
+
+function reset() {
+  sentences = shuffle(source);
+  idx = 0;
+  streak = 0;
+  best = 0;
+  correctCount = 0;
+  checked = false;
+  lastAnswer = "";
+  lastCorrect = false;
+}
+
+function render() {
+  const app = document.getElementById("app");
+
+  if (idx >= sentences.length) {
+    app.innerHTML =
+      "<p>Конец. Всего: " + sentences.length +
+      ", верно: " + correctCount +
+      ", неверно: " + (sentences.length - correctCount) +
+      ", лучший стрик: " + best + "</p>" +
+      '<form id="restart"><button type="submit">Начать заново</button></form>';
+    document.getElementById("restart").onsubmit = e => {
+      e.preventDefault();
+      reset();
+      render();
+    };
+    return;
+  }
+
+  const s = sentences[idx];
+  let html =
+    "<p>" + (idx + 1) + " / " + sentences.length + "</p>" +
+    "<p><b>" + esc(s.ru) + "</b></p>" +
+    "<p>Переведите на английский.</p>" +
+    "<p>Стрик: " + streak + " (лучший: " + best + ")</p>";
+
+  if (!checked) {
+    html +=
+      '<form id="check">' +
+      '<input id="answer" name="answer" size="80" autocomplete="off">' +
+      '<button type="submit">Проверить</button>' +
+      '</form>' +
+      '<p>Регистр и пунктуация не учитываются.</p>';
+  } else {
+    html +=
+      "<p>Ваш перевод: " + esc(lastAnswer) + "</p>" +
+      "<p>Правильный перевод: " + esc(s.en) + "</p>" +
+      "<p><b>" + (lastCorrect ? "Верно" : "Неверно") + "</b></p>" +
+      '<form id="next"><button type="submit">Следующее</button></form>';
+  }
+
+  app.innerHTML = html;
+
+  if (!checked) {
+    document.getElementById("check").onsubmit = e => {
+      e.preventDefault();
+      lastAnswer = document.getElementById("answer").value;
+      lastCorrect = norm(lastAnswer) === norm(s.en);
+      if (lastCorrect) {
+        streak++;
+        correctCount++;
+        if (streak > best) best = streak;
+      } else {
+        streak = 0;
+      }
+      checked = true;
+      render();
+    };
+    document.getElementById("answer").focus();
+  } else {
+    document.getElementById("next").onsubmit = e => {
+      e.preventDefault();
+      idx++;
+      checked = false;
+      render();
+    };
+  }
+}
+
+/* ---------- слова ---------- */
+
+function wordLabel(w) {
+  return vDir === "ru-en" ? w.en : w.ru;
+}
+
+function makeOptions(word) {
+  const answer = norm(wordLabel(word));
+  const used = new Set([answer]);
+  const opts = [word];
+  for (const w of shuffle(vPool)) {
+    const key = norm(wordLabel(w));
+    if (!used.has(key)) {
+      used.add(key);
+      opts.push(w);
+      if (opts.length === 4) break;
+    }
+  }
+  return shuffle(opts);
+}
+
+function startVocab() {
+  if (!vocabWords.length) return;
+  const form = document.getElementById("vocabStart");
+  const dir = form.querySelector('input[name="dir"]:checked').value;
+  const unit = form.querySelector('input[name="unit"]:checked').value;
+  vDir = dir;
+  vPool = vocabWords.filter(w => unit === "all" || String(w.unit) === unit);
+  vDeck = shuffle(vPool);
+  vIdx = 0;
+  vStreak = 0;
+  vBest = 0;
+  vCorrect = 0;
+  vChecked = false;
+  vSelected = -1;
+  document.getElementById("vocabSetup").hidden = true;
+  document.getElementById("vocab").hidden = false;
+  renderVocab();
+}
+
+function restartVocab() {
+  vDeck = shuffle(vPool);
+  vIdx = 0;
+  vStreak = 0;
+  vBest = 0;
+  vCorrect = 0;
+  vChecked = false;
+  vSelected = -1;
+  renderVocab();
+}
+
+function renderVocab() {
+  const box = document.getElementById("vocab");
+
+  if (vIdx >= vDeck.length) {
+    box.innerHTML =
+      "<p>Конец. Всего: " + vDeck.length +
+      ", верно: " + vCorrect +
+      ", неверно: " + (vDeck.length - vCorrect) +
+      ", лучший стрик: " + vBest + "</p>" +
+      '<form id="vRestart"><button type="submit">Начать заново</button></form>' +
+      '<p><button type="button" id="vMenu">К настройкам</button></p>';
+    document.getElementById("vRestart").onsubmit = e => {
+      e.preventDefault();
+      restartVocab();
+    };
+    document.getElementById("vMenu").onclick = () => {
+      document.getElementById("vocab").hidden = true;
+      document.getElementById("vocabSetup").hidden = false;
+    };
+    return;
+  }
+
+  const word = vDeck[vIdx];
+  if (!vChecked || vOptions.length !== 4) vOptions = makeOptions(word);
+  const prompt = vDir === "ru-en" ? word.ru : word.en;
+
+  let html =
+    "<p>" + (vIdx + 1) + " / " + vDeck.length + "</p>" +
+    "<p><b>" + esc(prompt) + "</b></p>" +
+    "<p>Стрик: " + vStreak + " (лучший: " + vBest + ")</p>";
+
+  if (!vChecked) {
+    html += '<form id="vCheck">';
+    vOptions.forEach((o, i) => {
+      html += "<p><label><input type=\"radio\" name=\"opt\" value=\"" + i + "\"> " +
+        esc(wordLabel(o)) + "</label></p>";
+    });
+    html += '<button type="submit">Проверить</button></form>';
+  } else {
+    html +=
+      "<p>Ваш ответ: " + esc(wordLabel(vOptions[vSelected])) + "</p>" +
+      "<p>Правильный ответ: " + esc(wordLabel(word)) + "</p>" +
+      "<p><b>" + (vLastCorrect ? "Верно" : "Неверно") + "</b></p>" +
+      '<form id="vNext"><button type="submit">Следующее</button></form>';
+  }
+
+  box.innerHTML = html;
+
+  if (!vChecked) {
+    document.getElementById("vCheck").onsubmit = e => {
+      e.preventDefault();
+      const sel = document.querySelector('#vocab input[name="opt"]:checked');
+      if (!sel) return;
+      vSelected = Number(sel.value);
+      vLastCorrect = norm(wordLabel(vOptions[vSelected])) === norm(wordLabel(word));
+      if (vLastCorrect) {
+        vStreak++;
+        vCorrect++;
+        if (vStreak > vBest) vBest = vStreak;
+      } else {
+        vStreak = 0;
+      }
+      vChecked = true;
+      renderVocab();
+    };
+  } else {
+    document.getElementById("vNext").onsubmit = e => {
+      e.preventDefault();
+      vIdx++;
+      vChecked = false;
+      vOptions = [];
+      renderVocab();
+    };
+  }
+}
+
+document.getElementById("vocabStart").onsubmit = e => {
+  e.preventDefault();
+  startVocab();
+};
+
+/* ---------- загрузка ---------- */
+
+/* ---------- карточки ---------- */
+
+function cardFront(w) {
+  return cDir === "ru-en" ? w.ru : w.en;
+}
+
+function cardBack(w) {
+  return cDir === "ru-en" ? w.en : w.ru;
+}
+
+function buildCardPool() {
+  const form = document.getElementById("cardsStart");
+  const type = form.querySelector('input[name="ctype"]:checked').value;
+  const unit = form.querySelector('input[name="cunit"]:checked').value;
+  const cards = [];
+  if (type !== "sentences") {
+    vocabWords
+      .filter(w => unit === "all" || String(w.unit) === unit)
+      .forEach(w => cards.push({ en: w.en, ru: w.ru, kind: "слово" }));
+  }
+  if (type !== "words") {
+    sentences.forEach(s => cards.push({ en: s.en, ru: s.ru, kind: "предложение" }));
+  }
+  return cards;
+}
+
+function startCards() {
+  if (!vocabWords.length && !sentences.length) return;
+  const form = document.getElementById("cardsStart");
+  cDir = form.querySelector('input[name="cdir"]:checked').value;
+  cPool = buildCardPool();
+  cQueue = shuffle(cPool);
+  cLearned = [];
+  cUnknown = [];
+  cIdx = 0;
+  cRound = 1;
+  cFlipped = false;
+  document.getElementById("cardsSetup").hidden = true;
+  document.getElementById("cards").hidden = false;
+  renderCards();
+}
+
+function cardDecision(learned) {
+  if (cIdx >= cQueue.length) return;
+  const w = cQueue[cIdx];
+  (learned ? cLearned : cUnknown).push(w);
+  cIdx++;
+  cFlipped = false;
+  renderCards();
+}
+
+function repeatUnknown() {
+  cQueue = shuffle(cUnknown.slice());
+  cUnknown = [];
+  cIdx = 0;
+  cRound++;
+  cFlipped = false;
+  renderCards();
+}
+
+function renderCards() {
+  const box = document.getElementById("cards");
+
+  if (cIdx >= cQueue.length) {
+    let html =
+      "<p>Круг " + cRound + ". Всего карточек: " + (cLearned.length + cUnknown.length) +
+      ", выучено: " + cLearned.length +
+      ", не выучено: " + cUnknown.length + "</p>";
+    if (cUnknown.length) {
+      html += '<p><button type="button" id="cRepeat">Повторить невыученные (' +
+        cUnknown.length + ')</button></p>';
+    } else {
+      html += "<p>Все карточки выучены.</p>";
+    }
+    html +=
+      '<p><button type="button" id="cAgain">Заново со всех карточек</button></p>' +
+      '<p><button type="button" id="cMenu">К настройкам</button></p>';
+    box.innerHTML = html;
+    if (cUnknown.length) {
+      document.getElementById("cRepeat").onclick = repeatUnknown;
+    }
+    document.getElementById("cAgain").onclick = () => {
+      cQueue = shuffle(cPool);
+      cLearned = [];
+      cUnknown = [];
+      cIdx = 0;
+      cRound = 1;
+      cFlipped = false;
+      renderCards();
+    };
+    document.getElementById("cMenu").onclick = () => {
+      document.getElementById("cards").hidden = true;
+      document.getElementById("cardsSetup").hidden = false;
+    };
+    return;
+  }
+
+  const w = cQueue[cIdx];
+  box.innerHTML =
+    "<p>Круг " + cRound + ". Карточка " + (cIdx + 1) + " / " + cQueue.length +
+    " · " + esc(w.kind) + "</p>" +
+    '<div class="card-box' + (cFlipped ? " flipped" : "") + '">' +
+    "<p><b>" + esc(cFlipped ? cardBack(w) : cardFront(w)) + "</b></p>" +
+    "</div>" +
+    '<p><button type="button" id="cFlip">Перевернуть</button></p>' +
+    '<p><button type="button" id="cBad">Не выучил</button> ' +
+    '<button type="button" id="cGood">Выучил</button></p>' +
+    "<p>Пробел — перевернуть, стрелка влево — не выучил, вправо — выучил.</p>";
+
+  document.getElementById("cFlip").onclick = () => {
+    cFlipped = !cFlipped;
+    renderCards();
+  };
+  document.getElementById("cBad").onclick = () => cardDecision(false);
+  document.getElementById("cGood").onclick = () => cardDecision(true);
+}
+
+document.getElementById("cardsStart").onsubmit = e => {
+  e.preventDefault();
+  startCards();
+};
+
+document.addEventListener("keydown", e => {
+  if (document.getElementById("sectionCards").hidden ||
+      document.getElementById("cards").hidden) return;
+  if (e.key === " " || e.code === "Space") {
+    e.preventDefault();
+    cFlipped = !cFlipped;
+    renderCards();
+  } else if (e.key === "ArrowRight") {
+    e.preventDefault();
+    cardDecision(true);
+  } else if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    cardDecision(false);
+  }
+});
+
+function getJson(url) {
+  return fetch(url).then(r => {
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  });
+}
+
+Promise.all([
+  getJson("/api/sentences").catch(() => null),
+  getJson("/api/vocabulary").catch(() => null)
+])
+  .then(([s, w]) => {
+    if (s) {
+      source = s;
+      sentences = shuffle(source);
+      render();
+    } else {
+      document.getElementById("app").textContent =
+        "Не удалось загрузить предложения. Перезапустите start.bat.";
+    }
+    if (w) {
+      vocabWords = w;
+    } else {
+      document.getElementById("vocabSetup").innerHTML =
+        "<p>Не удалось загрузить слова. Перезапустите start.bat.</p>";
+    }
+  });
+</script>
+</body>
+</html>

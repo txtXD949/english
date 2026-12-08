@@ -1,0 +1,221 @@
+1. Students of the full-time form of education must attend lectures and practical classes.
+Студенты дневной формы обучения должны посещать лекции и практические занятия.
+
+2. Before completing this project, he should get practical experience.
+Перед выполнением этого проекта ему следует получить практический опыт.
+
+3. The evening form of education is the choice for many working students.
+Вечерняя форма обучения — это выбор для многих работающих студентов.
+
+4. He has not yet enrolled in the university.
+Он ещё не поступил в университет.
+
+5. Two of my groupmates failed the philosophy exam last semester.
+Два моих одногруппника провалили экзамен по философии в прошлом семестре.
+
+6. Michael rented an apartment for six months before he was provided with a dormitory.
+Майкл снимал квартиру шесть месяцев, прежде чем ему предоставили общежитие.
+
+7. The course 'Artificial Intelligence' will be taught in English.
+Курс «Искусственный интеллект» будет преподаваться на английском языке.
+
+8. Originally, the recipe for cola was shared from mouth to mouth for a long time before it was written down in 1919.
+Первоначально рецепт колы долго передавался из уст в уста до того, как был записан в 1919 году.
+
+9. The development of the new program was not completed last year.
+Разработка новой программы не была завершена в прошлом году.
+
+10. Where is the Nobel Prize awarded?
+Где присуждается Нобелевская премия?
+
+11. The application of new technologies leads to new achievements in various fields.
+Применение новых технологий приводит к новым достижениям в различных областях.
+
+12. What invention is claimed by Johann Gutenberg?
+Какое изобретение приписывается Иоганну Гутенбергу?
+
+13. The number of students, including postgraduates, exceeds 10 thousand people.
+Число студентов, включая аспирантов, превышает 10 тысяч человек.
+
+14. Anna has just completed the first year of study.
+Анна только что окончила первый год обучения.
+
+15. One of the requirements for receiving a scholarship is high academic performance.
+Одним из требований для получения стипендии является высокая успеваемость.
+
+16. The main subjects of the curriculum include mathematics and physics.
+Основные предметы учебной программы включают математику и физику.
+
+17. He has not yet been enrolled in the course.
+Его ещё не зачислили на курс.
+
+18. Does he need to retake the exam?
+Ему нужно пересдавать экзамен?
+
+19. What is Karl Benz famous for?
+Чем знаменит Карл Бенц?
+
+20. Japanese automakers outperformed their American and European colleagues in the 1980s by producing more economical and reliable cars.
+Японские автопроизводители превзошли своих американских и европейских коллег в 1980-х годах, выпустив более экономичные и надёжные автомобили.
+
+21. In 1919, a group of investors had to take a loan to purchase the rights to the company.
+В 1919 году группа инвесторов должна была взять кредит, чтобы приобрести права на компанию.
+
+22. The Nobel Prize is not awarded for achievements in the field of mathematics.
+Нобелевская премия не присуждается за достижения в области математики.
+
+23. Where and when was the first printing press invented?
+Где и когда был изобретён первый печатный станок?
+
+24. The first successful airplane flight in 1903 was preceded by many unsuccessful attempts.
+Первому успешному полёту на самолёте в 1903 году предшествовало множество безуспешных попыток.
+
+25. What humanities subjects are included in the semester curriculum?
+Какие гуманитарные предметы включены в учебную программу семестра?
+
+26. Education is the cornerstone of society's development.
+Образование является краеугольным камнем развития общества.
+
+27. We submit our thesis next Monday.
+Мы сдаём нашу дипломную работу в следующий понедельник.
+
+28. She did not enrol in the professional education college last year.
+Она не поступила в колледж профессионального образования в прошлом году.
+
+29. A good scholarship helped him cover the tuition fees at Oxford.
+Хорошая стипендия помогла ему покрыть расходы на плату за обучение в Оксфорде.
+
+30. Where was the gasoline-powered engine invented?
+Где был изобретён двигатель, работающий на бензине?
+
+31. The discoveries made by Nobel laureates have a significant impact on society.
+Открытия, сделанные нобелевскими лауреатами, оказывают значительное влияние на общество.
+
+32. The Turing Award is intended to encourage inventions that have made a significant contribution to the development of computer science.
+Премия Тьюринга предназначена для поощрения изобретений, которые внесли значительный вклад в развитие компьютерной науки.
+
+33. Previously, marketers hoped that the veil of secrecy around the formula would generate attention to their products.
+Ранее маркетологи надеялись, что завеса тайны вокруг формулы привлечёт внимание к их продукции.
+
+34. The Nobel Prize is awarded in Stockholm, the capital of Sweden.
+Нобелевская премия присуждается в Стокгольме, столице Швеции.
+
+35. Constant use can wear down the components of the machine over time.
+Постоянное использование может со временем изнашивать компоненты машины.
+
+36. Receiving a diploma can significantly expand her career opportunities.
+Получение диплома может значительно расширить её карьерные возможности.
+
+37. After completing postgraduate studies, one must defend a thesis to get the candidate of sciences degree.
+По окончании аспирантуры нужно защитить диссертацию, чтобы получить звание кандидата наук.
+
+38. Can you give an example of applied science?
+Можете привести пример прикладной науки?
+
+39. The research group is involved in developing machine learning algorithms.
+Исследовательская группа участвует в разработке алгоритмов машинного обучения.
+
+40. His qualification does not correspond to the needs of the labor market.
+Его квалификация не соответствует потребностям рынка труда.
+
+41. An apprenticeship allows you to gain practical skills under the guidance of an experienced mentor.
+Стажировка позволяет получить практические навыки под руководством опытного наставника.
+
+42. While working on the invention of dynamite, Nobel could not predict its use for military purposes.
+Работая над изобретением динамита, Нобель не мог предсказать его использование в военных целях.
+
+43. The industrial revolution in the United States was based on intellectual property that was smuggled out of England.
+Промышленная революция в Соединенных Штатах была основана на интеллектуальной собственности, которую контрабандой вывезли из Англии.
+
+44. He has not yet received the Turing Award.
+Он ещё не получил премию Тьюринга.
+
+45. The creator of cola, John Pemberton, shared the recipe for the drink with only a couple of people before his death in 1888.
+Создатель колы Джон Пембертон поделился рецептом напитка всего с парой человек перед своей смертью в 1888 году.
+
+46. Mikhail Gorbachev was awarded the Nobel Peace Prize for his contribution to ending the Cold War between the USSR and the USA.
+Михаил Горбачёв был награждён Нобелевской премией мира за вклад в окончание «холодной войны» между СССР и США.
+
+47. Edison's light bulb outperformed the lamps of other engineers.
+Электрическая лампочка Эдисона превзошла лампы других инженеров.
+
+48. During the lecture, Jane was taking notes on her tablet.
+Во время лекции Джейн делала записи в планшете.
+
+49. He could not get higher education because of the high tuition fees.
+Он не смог получить высшее образование из-за высокой платы за обучение.
+
+50. Being the second oldest university in England, Cambridge attracts students from all over the world.
+Будучи вторым старейшим университетом в Англии, Кембридж привлекает студентов со всего мира.
+
+51. To defend a thesis, one needs to conduct research.
+Чтобы защитить диссертацию, нужно провести научное исследование.
+
+52. Having completed a two-week apprenticeship at Samsung, 4th-year students gained valuable experience and practical skills.
+Пройдя двухнедельную стажировку в компании Самсунг, студенты 4 курса получили ценный опыт и практические навыки.
+
+53. The evening form of education department allows combining study and work.
+Отделение вечернего обучения позволяет совмещать учёбу и работу.
+
+54. In what fields is the Nobel Prize awarded?
+В каких областях присуждается Нобелевская премия?
+
+55. In sixteen years, the country's manufacturing might was able to increase tenfold.
+За шестнадцать лет производственная мощь страны смогла увеличиться в десять раз.
+
+56. This ceremony honours the achievements of Alan Turing, in particular his groundbreaking work in the field of computer computing.
+Эта церемония отмечает достижения Алана Тьюринга, в частности его новаторские работы в области компьютерных вычислений.
+
+57. The legacy of great scientists will forever remain in the hearts of people.
+Наследие великих учёных навсегда останется в сердцах людей.
+
+58. To enrol in a higher educational institution, one needs to have secondary general education.
+Чтобы поступить в высшее учебное заведение, нужно иметь среднее общее образование.
+
+59. What is your specialty (main subject)?
+Какая у тебя специальность (основной предмет)?
+
+60. The cybersecurity course will satisfy the requests of even the most experienced specialists.
+Курс по кибербезопасности удовлетворит запросы даже самых опытных специалистов.
+
+61. By the end of next year, Tom will complete his master's degree.
+К концу следующего года Том завершит обучение в магистратуре.
+
+62. He is paid a scholarship for excellent academic performance.
+Ему платят стипендию за отличную успеваемость.
+
+63. When was the Turing Award established?
+Когда учредили премию Тьюринга?
+
+64. Whose invention laid the foundations for the development of the automotive industry?
+Чьё изобретение заложило основы развития автомобильной промышленности?
+
+65. A driverless car, relying on artificial intelligence, can navigate in traffic without human assistance.
+Беспилотный автомобиль, полагаясь на искусственный интеллект, может ориентироваться в дорожном движении без помощи человека.
+
+66. The curriculum includes both compulsory subjects and elective subjects.
+Учебная программа включает как обязательные предметы, так и предметы по выбору.
+
+67. The distance form of education is the choice for many non-resident students.
+Дистанционная форма обучения — это выбор для многих иногородних студентов.
+
+68. Having received a general engineering education, Mikhail decided to specialize in the field of artificial intelligence.
+Получив общее инженерное образование, Михаил решил специализироваться в области искусственного интеллекта.
+
+69. To gain experience, from June to July Nikolai completed an apprenticeship at a large IT company.
+Чтобы набраться опыта, с июня по июль Николай проходил стажировку в крупной IT-компании.
+
+70. Letters will be sent to all first-year students at five o'clock.
+Письма будут отправлены всем первокурсникам в пять часов.
+
+71. In 1903, the Wright brothers were able to make the first airplane flight, and their achievement can be considered a breakthrough in the history of aviation.
+В 1903 году братья Райт смогли совершить первый полёт на самолёте, и их достижение можно считать прорывом в истории авиации.
+
+72. One should not take advertising seriously; it is better to learn to perceive it with a degree of skepticism.
+Не стоит относиться к рекламе серьёзно, лучше научиться воспринимать её с долей скептицизма.
+
+73. The first cameras laid the foundation for the development of photography, which led to the emergence of modern cameras and digital photographs.
+Первые фотоаппараты заложили основу для развития фотографии, что привело к появлению современных камер и цифровых фотографий.
+
+74. Even before Edison received his famous patent, the Russian engineer Lodygin created his electric light bulb.
+Ещё до того, как Эдисон получил свой знаменитый патент, российский инженер Лодыгин создал свою электрическую лампочку.
