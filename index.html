@@ -66,6 +66,7 @@
   <div id="cards" hidden></div>
 </div>
 
+<script src="data.js"></script>
 <script>
 let source = [];
 let sentences = [];
@@ -494,33 +495,15 @@ document.addEventListener("keydown", e => {
   }
 });
 
-function getJson(url) {
-  return fetch(url).then(r => {
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    return r.json();
-  });
+if (typeof APP_DATA === "undefined") {
+  document.getElementById("app").textContent =
+    "Не загружен файл data.js — положите его рядом с index.html.";
+} else {
+  source = APP_DATA.sentences;
+  sentences = shuffle(source);
+  vocabWords = APP_DATA.vocabulary;
+  render();
 }
-
-Promise.all([
-  getJson("/api/sentences").catch(() => null),
-  getJson("/api/vocabulary").catch(() => null)
-])
-  .then(([s, w]) => {
-    if (s) {
-      source = s;
-      sentences = shuffle(source);
-      render();
-    } else {
-      document.getElementById("app").textContent =
-        "Не удалось загрузить предложения. Перезапустите start.bat.";
-    }
-    if (w) {
-      vocabWords = w;
-    } else {
-      document.getElementById("vocabSetup").innerHTML =
-        "<p>Не удалось загрузить слова. Перезапустите start.bat.</p>";
-    }
-  });
 </script>
 </body>
 </html>
